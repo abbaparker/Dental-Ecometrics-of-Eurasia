@@ -373,7 +373,7 @@ colnames(trait_compAll)
 
 # Compare present and present natural for communities
 traitscatterPPN <- ggplot(trait_compS)+ geom_point(aes(x=get(paste0(ecomvar,"_SC")), 
-                              y=get(paste0(ecomvar,"_SPN")), color=X_SC), size=3)+
+                              y=get(paste0(ecomvar,"_SPN")), color=Y_SC), size=3)+
   scale_color_scico(palette="lajolla", direction=-1, name="Latitude") + 
   labs(x="Current Mean Body Mass (kg)", y="Present Natural Mean Body Mass (kg)") + 
   scale_x_continuous(labels = function(x) scales::comma(x / 1000)) +
@@ -391,7 +391,7 @@ histBM <- ggplot()+ geom_density(data=ecomGC, aes(x=BMASS), color="turquoise3", 
   geom_density(data=nowsi, aes(x=BMASS), color="black", lwd=1)+
   coord_cartesian(xlim= c(0,2200000), ylim=c(0,0.000006))+
   scale_x_continuous(labels = function(x) scales::comma(x / 1000)) +
-  xlab(paste0("Mean Body Mass"))+ylab("Density")+ ggtitle("E")+
+  xlab(paste0("Mean Body Mass (kg)"))+ylab("Density")+ ggtitle("E")+
   theme(aspect.ratio = 1, axis.text.y=element_blank(),
         axis.ticks.y=element_blank())
 histBM
